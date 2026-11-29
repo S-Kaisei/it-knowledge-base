@@ -61,6 +61,11 @@ fixture は `tests/harness/` に置く。危険な操作は実際には実行せ
 
 | 日付 | 記事 slug | 評価者（人間 / LLM） | 正確性 | 分かりやすさ | 図解・例 | 文章・構成 | 出典 | 判定 | 備考 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-28 | it-overview / relational-database / web-security-basics / harness-engineering | 公開判断（オーナー委任） | — | — | — | — | — | 公開 | ADR-0011 形式で新規作成。独立レビューで全軸 4 点以上・major 解消後に公開。過去問 it-overview 9・relational-database 10・web-security-basics 10・harness-engineering 8。記事間で重複した R7春 AP 問42 は ai-agent 側から外し 6 問に |
+| 2026-11-28 | harness-engineering | LLM（technical-reviewer、2回目） | 3→修正 | 4 | 4 | 4 | 4 | 公開可（修正後） | 1回目 major 4（「外側」の用語不統一、定義範囲、「自分の制限を緩められない」の言い過ぎ、重複）。2回目 major 3（フック・MCP の権限、フェールソフトの例、他記事の過去問の記述）を修正し、オーケストレーターが差分と実ファイルで確認 |
+| 2026-11-28 | it-overview | LLM（technical-reviewer、2回目） | 4 | 5 | 4 | 4 | 4 | 公開可 | 1回目 major 4（シラバス 3 系の言い過ぎ、DB 処理順の一般化、セキュリティの欠落、過去問の論点重複）。NIST SP 500-325 はオーケストレーターが抽出テキストで照合し、出典外の「送るデータも減らせる」を削除 |
+| 2026-11-28 | relational-database | LLM（technical-reviewer、1回目） | 4 | 4 | 4 | 4 | 4 | 要修正→修正済み | major 6（過去問解説の従属の分類・選択肢説明・HAVING、例え、Codd の写しの URL、見出し）。Codd は出典から外し PostgreSQL 19 の用語集で裏付け（オーケストレーターが原文確認） |
+| 2026-11-28 | web-security-basics | LLM（technical-reviewer、1回目） | 4 | 4 | 5 | 4 | 4 | 要修正→修正済み | major 2（execFile の引数インジェクション、記事間の過去問重複）。ペイロードなしを確認 |
 | 2026-11-28 | 全 15 記事（ADR-0011 改修） | 公開判断（オーナー委任） | — | — | — | — | — | 公開 | 図の配置・覚え方・IPA 過去問を追加。各記事を technical-reviewer で独立レビューし、全軸 4 点以上・major 解消後に公開。過去問は問題文をページ画像、正解を解答例で照合。関連の薄い問題は削除し件数を明記（docker 6・ai-agent 7・ci-cd 7・dns 9、他は 10） |
 | 2026-11-28 | cache-memory / cpu / virtual-memory / memory-and-storage（改修） | LLM（technical-reviewer） | 4〜5 | 4〜5 | 5 | 4〜5 | 4 | 公開可 | 過去問 40 問すべて一致。major：cache のコヒーレンシの一般化（修正済み）。memory の「インタリーブ」表記の指摘はオーケストレーターが PDF 拡大で原文どおりと確認 |
 | 2026-11-28 | os-basics / process-and-thread / system-performance-availability / raid（改修） | LLM（technical-reviewer） | 4〜5 | 4〜5 | 4〜5 | 4〜5 | 4〜5 | 公開可 | major：モード切替の範囲、ノンプリエンプティブの定義、覚え方のネタバレ、関連の薄い過去問（RAID の SAN・RPO を FE/IP の RAID 問題に差替え、オーケストレーターが照合）。いずれも修正済み |
