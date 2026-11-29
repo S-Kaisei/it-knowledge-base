@@ -26,7 +26,7 @@ SPEC §7 / §8 / §11 / §12 / §17 / §18 に従う。規約は `.claude/rules/
 5. **執筆**: `technical-writer` サブエージェントに委譲する（対象ファイルパス、構成案、調査結果を渡す）か、直接執筆する。新規記事は `draft: true`。
 6. **図解**: 説明している段落のすぐ近くに置く。`.claude/skills/create-diagram/SKILL.md` の規約で作成する（Mermaid / SVG / React の選択、ダークモード、代替テキスト、本文での説明）。
 7. **記事の接続**: `prerequisites` / `related` を設定し、関連する既存記事側にも双方向に追記する（存在する slug のみ）。
-8. **独立レビュー**: `technical-reviewer` サブエージェントを新しいコンテキストで起動し、**記事のファイルパスのみ**を渡す（執筆意図や自己評価は渡さない）。
+8. **独立レビュー**: `technical-reviewer` サブエージェントを新しいコンテキストで起動し、**記事のファイルパスと確認の観点**（重点的に検証すべき主張・過去問の照合など）を渡す。執筆意図や自己評価は渡さない。
 9. **修正**: blocker / major を修正する。修正後、変更が大きければ 8 を再実行する。全軸4点以上かつ blocker なしを目標とする。
 10. **検証**: 実行前に `package.json` の scripts を確認し、無いものは「未整備」と記録する。
     - `docker compose exec web bun run content:check`
