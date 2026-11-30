@@ -56,6 +56,20 @@ describe('MDX pipeline (mdx-options.mjs)', () => {
     expect(html).toContain('class="katex-display"');
   });
 
+  it('closes ** after full-width punctuation followed by a letter (remark-cjk-friendly, ADR-0012)', async () => {
+    const html = await renderMdx('表どうしを**共通の値（キー）**でつないで扱います。\n\n**「主キー」**とは、*（例）*のとおり。\n');
+    expect(html).toContain('表どうしを<strong>共通の値（キー）</strong>でつないで');
+    expect(html).toContain('<strong>「主キー」</strong>とは');
+    expect(html).toContain('<em>（例）</em>のとおり');
+    expect(html).not.toContain('**');
+  });
+
+  it('keeps standard (non-CJK) emphasis unchanged', async () => {
+    const html = await renderMdx('Use **bold** and *italic*, a**b**c, **nested *em* here**, and 2 * 3 * 4.\n\n`**code**` stays.\n');
+    expect(html).toContain('Use <strong>bold</strong> and <em>italic</em>, a<strong>b</strong>c, <strong>nested <em>em</em> here</strong>, and 2 * 3 * 4.');
+    expect(html).toContain('<code>**code**</code>');
+  });
+
   it('passes the highlighted <pre> to the `pre` component', async () => {
     const Pre = ({ children, ...rest }: ComponentProps<'pre'> & { 'data-title'?: string }) =>
       createElement('div', { 'data-wrapped': rest['data-title'] ?? '' }, createElement('pre', rest, children));

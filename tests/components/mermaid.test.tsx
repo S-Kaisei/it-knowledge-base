@@ -56,6 +56,37 @@ describe('Mermaid', () => {
     for (const id of ids) expect(id).toMatch(/^[A-Za-z][\w-]*$/);
   });
 
+  it('loads the web fonts for the diagram text before Mermaid measures it', async () => {
+    const order: string[] = [];
+    let release: () => void = () => undefined;
+    const fontsLoaded = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const load = vi.fn(async () => {
+      order.push('fonts.load');
+      await fontsLoaded;
+      return [];
+    });
+    Object.defineProperty(document, 'fonts', { configurable: true, value: { load, ready: Promise.resolve() } });
+    mermaidApi.render.mockImplementationOnce(async (id: string) => {
+      order.push('render');
+      return { svg: `<svg id="${id}" viewBox="0 0 10 10"></svg>` };
+    });
+    try {
+      render(<Mermaid chart={'flowchart LR\n  A[記憶装置] --> B[演算装置]'} />);
+      await waitFor(() => expect(load).toHaveBeenCalledTimes(2));
+      // Both regular and bold faces, for exactly the characters used in the diagram.
+      expect(load.mock.calls.map((c: unknown[]) => c[1])).toEqual([expect.stringContaining('記憶装置'), expect.stringContaining('記憶装置')]);
+      expect(String((load.mock.calls[1] as unknown[])[0])).toMatch(/^700 14px /);
+      expect(mermaidApi.render).not.toHaveBeenCalled();
+      release();
+      await screen.findByRole('img');
+      expect(order).toEqual(['fonts.load', 'fonts.load', 'render']);
+    } finally {
+      Reflect.deleteProperty(document, 'fonts');
+    }
+  });
+
   it('re-renders when the theme changes', async () => {
     render(<Mermaid chart={CHART} />);
     await screen.findByRole('img');
