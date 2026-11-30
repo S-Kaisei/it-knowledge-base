@@ -2,6 +2,7 @@ import type { MDXComponents } from 'mdx/types';
 import type { ComponentProps, ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Mermaid } from '~/components/diagrams/mermaid';
+import { HorizontalScroll } from '~/components/ui/horizontal-scroll';
 import { EffectiveAccessTimeSimulator } from '~/components/simulators/effective-access-time-simulator';
 import { withBase } from '~/lib/utils';
 import { Callout } from './callout';
@@ -34,9 +35,9 @@ function Img({ src = '', alt = '', ...rest }: ComponentProps<'img'>) {
 
 function Table(props: ComponentProps<'table'>) {
   return (
-    <div className="table-wrap" role="region" aria-label="表" tabIndex={0}>
+    <HorizontalScroll className="table-wrap" role="region" aria-label="表" tabIndex={0}>
       <table {...props} />
-    </div>
+    </HorizontalScroll>
   );
 }
 

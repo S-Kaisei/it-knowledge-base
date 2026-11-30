@@ -243,15 +243,67 @@
   }
   .prose-ikb .table-wrap {
     overflow-x: auto;
-    margin: 0 0 1.6em;
     border: 1px solid var(--border);
     border-radius: 10px;
+  }
+  .prose-ikb .h-scroll:has(> .table-wrap) {
+    margin: 0 0 1.6em;
+  }
+  /*
+   * Horizontal scroll affordance (HorizontalScroll): a fade on each edge that hides content.
+   * Overlay scrollbars are invisible until used, so without this a diagram cut at the right edge
+   * looks clipped rather than scrollable. The fades sit inside the 1px border of the scroll box.
+   */
+  .prose-ikb .h-scroll {
+    position: relative;
+  }
+  .prose-ikb .h-scroll::before,
+  .prose-ikb .h-scroll::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    width: 40px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .prose-ikb .h-scroll::before {
+    left: 1px;
+    border-radius: 9px 0 0 9px;
+    background: linear-gradient(to right, var(--bg), transparent);
+  }
+  .prose-ikb .h-scroll::after {
+    right: 1px;
+    border-radius: 0 9px 9px 0;
+    background: linear-gradient(to left, var(--bg), transparent);
+  }
+  .prose-ikb .h-scroll[data-overflow-start]::before,
+  .prose-ikb .h-scroll[data-overflow-end]::after {
+    opacity: 1;
+  }
+  .prose-ikb .scroll-hint {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
   }
   .prose-ikb table {
     border-collapse: collapse;
     width: 100%;
     font-size: 14.5px;
     line-height: 1.6;
+  }
+  /*
+   * Cells must not inherit `overflow-wrap: anywhere` from .prose-ikb: it lowers the min-content width,
+   * so auto table layout squeezes columns until words like READ UNCOMMITTED or 0101 break one
+   * character per line on phones. `break-word` only breaks a word that cannot fit on its own; the
+   * table then grows wider than the box and scrolls inside .table-wrap instead.
+   */
+  .prose-ikb th,
+  .prose-ikb td,
+  .prose-ikb :is(th, td) :not(pre) > code {
+    overflow-wrap: break-word;
   }
   .prose-ikb th,
   .prose-ikb td {

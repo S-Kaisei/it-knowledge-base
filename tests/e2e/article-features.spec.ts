@@ -220,3 +220,128 @@ test.describe('記事の表示機能（fixture）', () => {
     }
   });
 });
+
+// Regressions fixed together (ADR-0012 and the Mermaid scroll affordance). Content: fixture-advanced「表示の確認」.
+test.describe('描画の回帰（fixture-advanced）', () => {
+  const RENDERING = '/fundamentals/fixture-advanced/';
+
+  /**
+   * Geometry of every rendered diagram: label text must lie inside the SVG's own box and fit the
+   * label box Mermaid measured for it (fails when labels were measured with a different font).
+   */
+  async function diagramGeometry(page: Page) {
+    return page.locator('.mermaid-svg').evaluateAll((boxes) =>
+      boxes.map((box) => {
+        const svg = box.querySelector('svg');
+        if (!svg) return { ok: false, detail: 'no svg' };
+        const r = svg.getBoundingClientRect();
+        const vb = svg.viewBox.baseVal;
+        const bb = svg.getBBox();
+        const problems: string[] = [];
+        if (bb.x + bb.width > vb.x + vb.width + 1 || bb.x < vb.x - 1) problems.push(`bbox ${bb.x}+${bb.width} outside viewBox ${vb.x}+${vb.width}`);
+        for (const t of svg.querySelectorAll('text, foreignObject span, foreignObject p')) {
+          const tr = t.getBoundingClientRect();
+          if (tr.width === 0) continue;
+          if (tr.left < r.left - 1 || tr.right > r.right + 1) problems.push(`text "${t.textContent}" outside svg`);
+        }
+        for (const fo of svg.querySelectorAll('foreignObject')) {
+          const inner = fo.firstElementChild as HTMLElement | null;
+          if (inner && inner.scrollWidth > fo.width.baseVal.value + 1) problems.push(`label "${fo.textContent}" wider than its box`);
+        }
+        return { ok: problems.length === 0, detail: problems.join('; ') };
+      }),
+    );
+  }
+
+  for (const [device, viewport] of [
+    ['desktop', { width: 1440, height: 900 }],
+    ['mobile', { width: 375, height: 800 }],
+  ] as const) {
+    test(`横長の Mermaid 図は文字が図の内側に収まり、横スクロールできることが示される（${device}）`, async ({ page }) => {
+      const t = trackErrors(page);
+      await page.setViewportSize(viewport);
+      await page.goto(RENDERING);
+      await waitForDiagrams(page);
+      await expect(page.locator('[data-mermaid-error]')).toHaveCount(0);
+      for (const g of await diagramGeometry(page)) expect(g.ok, g.detail).toBe(true);
+
+      const figure = page.locator('[data-mermaid]').filter({ has: page.getByRole('img', { name: '翻訳の流れ（横に長い図）' }) });
+      const box = figure.getByRole('img');
+      const wrapper = figure.locator('.h-scroll');
+      // Wider than the column at both sizes: scrolls inside its box, and says so.
+      expect(await box.evaluate((el) => el.scrollWidth > el.clientWidth + 1)).toBe(true);
+      await expect(wrapper).toHaveAttribute('data-overflow-end', '');
+      await expect(wrapper).not.toHaveAttribute('data-overflow-start', '');
+      await expect(figure.getByText('横にスクロールすると図の続きを表示できます。')).toBeVisible();
+      const fade = await wrapper.evaluate((el) => getComputedStyle(el, '::after').opacity);
+      expect(fade).toBe('1');
+
+      // Keyboard: the box is focusable and scrolls to the end with the arrow keys.
+      await box.focus();
+      for (let i = 0; i < 40; i += 1) await page.keyboard.press('ArrowRight');
+      await expect(wrapper).toHaveAttribute('data-overflow-start', '');
+      await box.evaluate((el) => el.scrollTo({ left: el.scrollWidth }));
+      await expect(wrapper).not.toHaveAttribute('data-overflow-end', '');
+      expect(await hasHorizontalOverflow(page)).toBe(false);
+      t.expectNone();
+    });
+  }
+
+  test('列に収まるシーケンス図には横スクロールの案内を出さない（デスクトップ）', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(RENDERING);
+    await waitForDiagrams(page);
+    const figure = page.locator('[data-mermaid]').filter({ has: page.getByRole('img', { name: 'ハイブリッド暗号でデータを送る流れ' }) });
+    await expect(figure.locator('.h-scroll')).not.toHaveAttribute('data-overflow-end', '');
+    await expect(figure.getByText('横にスクロールすると図の続きを表示できます。')).toHaveCount(0);
+  });
+
+  test('Web フォントの読み込みが遅くても Mermaid の文字がはみ出さない', async ({ page }) => {
+    await page.route(/\.woff2?$/, async (route) => {
+      await new Promise((r) => setTimeout(r, 1500));
+      await route.continue();
+    });
+    await page.goto(RENDERING);
+    await waitForDiagrams(page);
+    for (const g of await diagramGeometry(page)) expect(g.ok, g.detail).toBe(true);
+  });
+
+  test('\\overline の上線が描画される（KaTeX の HTML と CSS が同じ版）', async ({ page }) => {
+    await page.goto(RENDERING);
+    const lines = page.locator('.katex-html .overline-line');
+    await expect(lines).toHaveCount(3);
+    for (const line of await lines.all()) {
+      const style = await line.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { border: cs.borderBottomStyle, width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height };
+      });
+      expect(style.border).toBe('solid');
+      expect(style.width).toBeGreaterThan(0);
+      expect(style.height).toBeGreaterThan(0);
+    }
+  });
+
+  test('全角の約物に接する ** も太字になる', async ({ page }) => {
+    await page.goto(RENDERING);
+    const article = page.getByRole('main');
+    await expect(article.locator('strong', { hasText: '共通の値（列）' })).toBeVisible();
+    await expect(article.locator('strong', { hasText: 'bold' })).toBeVisible();
+    await expect(article.getByText('**', { exact: false })).toHaveCount(0);
+  });
+
+  test('狭い画面でも表の英単語や 2 進数が 1 文字ずつ折り返されない', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(RENDERING);
+    for (const text of ['READ UNCOMMITTED', 'REPEATABLE READ', '0101', '1111']) {
+      const cell = page.getByRole('cell', { name: text, exact: true });
+      // Line boxes of the cell text: a word is never split across lines (READ / UNCOMMITTED may wrap at the space).
+      const lines = await cell.evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+      });
+      expect(lines, text).toBeLessThanOrEqual(text.split(' ').length);
+    }
+    expect(await hasHorizontalOverflow(page)).toBe(false);
+  });
+});

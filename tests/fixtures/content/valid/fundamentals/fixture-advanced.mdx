@@ -21,6 +21,35 @@ references:
 
 [基礎編の数式](/fundamentals/fixture-basics/#数式)を前提にします。
 
+## 表示の確認
+
+上線つきの式 $\overline{A} \cdot \overline{B} = \overline{A + B}$ を表示します。
+
+表どうしを**共通の値（列）**でつないで扱います。英語の **bold** もそのまま太字です。
+
+| 分離レベル | 2 進数 | 説明 |
+| --- | --- | --- |
+| READ UNCOMMITTED | 0101 | 確定前の変更も読める |
+| REPEATABLE READ | 1010 | 同じ行を何度読んでも同じ値になる |
+| SERIALIZABLE | 1111 | 順番に 1 つずつ実行したのと同じ結果になる |
+
+```mermaid
+flowchart LR
+  accTitle: 翻訳の流れ（横に長い図）
+  A[字句解析<br/>トークンに分ける] --> B[構文解析<br/>構文木を作る] --> C[意味解析<br/>型を確かめる] --> D[中間表現<br/>を生成する] --> E[最適化<br/>無駄を省く] --> F[コード生成<br/>機械語にする] --> G[リンク<br/>実行ファイルを作る]
+```
+
+```mermaid
+sequenceDiagram
+  accTitle: ハイブリッド暗号でデータを送る流れ
+  participant A as 送信者
+  participant B as 受信者
+  Note over B: 鍵ペア（公開鍵・秘密鍵）を持ち、公開鍵を公開
+  Note over A: 共通鍵を受信者の公開鍵で暗号化（小さいので遅くても問題ない）
+  A->>B: 暗号化したデータ＋暗号化した共通鍵
+  Note over B: 秘密鍵で共通鍵を復号し、その共通鍵でデータを復号
+```
+
 ## まとめ
 
 前後の記事への遷移を確認します。
