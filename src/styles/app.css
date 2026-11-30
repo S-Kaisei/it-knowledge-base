@@ -305,8 +305,15 @@
   .prose-ikb :is(th, td) :not(pre) > code {
     overflow-wrap: break-word;
   }
+  /*
+   * Japanese text may break between any two characters, so its min-content width is one character
+   * and many-column tables collapse to one character per line on phones. A floor of a few characters
+   * keeps short phrases (起こり得る, 32 ビット) on one line; wider tables scroll in .table-wrap.
+   */
   .prose-ikb th,
   .prose-ikb td {
+    /* border-box: the floor includes the 14px left/right padding below. */
+    min-width: calc(5.5em + 28px);
     text-align: left;
     padding: 10px 14px;
     border-bottom: 1px solid var(--border);
