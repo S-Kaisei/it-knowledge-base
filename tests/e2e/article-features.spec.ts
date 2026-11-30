@@ -342,6 +342,17 @@ test.describe('描画の回帰（fixture-advanced）', () => {
       });
       expect(lines, text).toBeLessThanOrEqual(text.split(' ').length);
     }
+    // Japanese may break between any characters; a many-column table must not squeeze short phrases
+    // to one character per line (the table scrolls instead).
+    for (const text of ['起こり得る', '32 ビット', 'バイアス']) {
+      const cell = page.getByRole('cell', { name: text, exact: true }).or(page.getByRole('columnheader', { name: text, exact: true }));
+      const lines = await cell.evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+      });
+      expect(lines, text).toBe(1);
+    }
     expect(await hasHorizontalOverflow(page)).toBe(false);
   });
 });
