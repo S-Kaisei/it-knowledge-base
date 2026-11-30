@@ -21,7 +21,8 @@ Node.js **26.13.1**（Active LTS "Lithium"）。Docker イメージは `node:26.
 | tailwindcss / @tailwindcss/vite | 4.3.5 |
 | @mdx-js/rollup | 3.1.1 |
 | remark-gfm / remark-math / rehype-katex / rehype-slug | 4 / 6 / 7 / 6 |
-| katex | 0.19.1 |
+| remark-cjk-friendly | 2.3.4（[ADR-0012](./0012-katex-version-and-cjk-emphasis.md)） |
+| katex | 0.16.47（rehype-katex 7 が解決する版と一致させる。[ADR-0012](./0012-katex-version-and-cjk-emphasis.md)） |
 | shiki | 4.6 |
 | mermaid | 12.4.0 |
 | pagefind | 1.6.0 |
@@ -59,3 +60,7 @@ Node.js **26.13.1**（Active LTS "Lithium"）。Docker イメージは `node:26.
 ## 追記（2026-11-28）
 
 パッケージマネージャーは npm から bun 1.4.5 に移行した（[ADR-0010](./0010-bun-package-manager.md)）。Node.js 26 は引き続き実行環境として使う。
+
+## 追記（2026-12-01）
+
+katex を 0.19.1 から 0.16.47 に変更し、remark-cjk-friendly 2.3.4 を追加した（[ADR-0012](./0012-katex-version-and-cjk-emphasis.md)）。0.19.1 の CSS と rehype-katex（katex 0.16 系）が生成する HTML のクラス名が一致せず、数式の一部が正しく描画されていなかったため。

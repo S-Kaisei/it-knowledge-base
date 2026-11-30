@@ -130,7 +130,8 @@ layout('routes/site-layout.tsx', [
 | 処理 | ライブラリ | 実行タイミング |
 | --- | --- | --- |
 | frontmatter 除去 / GFM（表など） | remark-frontmatter / remark-gfm | ビルド時 |
-| 数式 | remark-math + rehype-katex | ビルド時（HTML 化） |
+| 日本語の強調（`**値（キー）**で` など） | remark-cjk-friendly（ADR-0012） | ビルド時 |
+| 数式 | remark-math + rehype-katex（katex はトップレベルと同じ 0.16 系。CSS も同じ版。ADR-0012） | ビルド時（HTML 化） |
 | 見出し id | rehype-slug | ビルド時 |
 | コードハイライト | @shikijs/rehype（github-light-default / github-dark-default、`defaultColor: false` で CSS 変数） | ビルド時 |
 | Mermaid | `remarkMermaid` が ` ```mermaid ` を `<Mermaid chart>` に変換 → mermaid | **クライアントのみ** |

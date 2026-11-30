@@ -16,6 +16,8 @@
 | [0008](./0008-self-hosted-fonts.md) | フォントのセルフホスト | Accepted | 2026-11-28 |
 | [0009](./0009-ci-cd-verified-artifact-deploy.md) | CI/CD：検証済み成果物をそのまま公開する | Accepted | 2026-11-28 |
 | [0010](./0010-bun-package-manager.md) | パッケージマネージャーを npm から bun に移行 | Accepted | 2026-11-28 |
+| [0011](./0011-article-structure-memory-aids-past-exams.md) | 図の配置・覚え方・IPA 過去問を記事構成に加える | Accepted | 2026-11-28 |
+| [0012](./0012-katex-version-and-cjk-emphasis.md) | KaTeX のバージョン統一と CJK 対応の強調記法 | Accepted | 2026-12-01 |
 
 ## 運用
 

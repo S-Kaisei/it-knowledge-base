@@ -3,6 +3,7 @@
 import rehypeShiki from '@shikijs/rehype';
 import rehypeKatex from 'rehype-katex';
 import rehypeSlug from 'rehype-slug';
+import remarkCjkFriendly from 'remark-cjk-friendly';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
@@ -95,7 +96,9 @@ export function mdxOptions(opts = {}) {
   return {
     format: 'mdx',
     providerImportSource: '@mdx-js/react',
-    remarkPlugins: [remarkFrontmatter, remarkGfm, remarkMath, remarkMermaid, remarkPastExamNumbers],
+    // remark-cjk-friendly: CommonMark's flanking rules don't close `**` between a full-width punctuation
+    // mark and a letter (e.g. `**値（キー）**で`); this micromark extension relaxes them for CJK text (ADR-0012).
+    remarkPlugins: [remarkFrontmatter, remarkGfm, remarkCjkFriendly, remarkMath, remarkMermaid, remarkPastExamNumbers],
     rehypePlugins: [
       rehypeSlug,
       [rehypeKatex, { throwOnError: false, strict: 'ignore', output: 'htmlAndMathml' }],

@@ -16,6 +16,13 @@ test('実サイトの全公開ページがエラーなく表示される', async
     expect(res?.status(), path).toBe(200);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     expect(await hasHorizontalOverflow(page), `${path} overflows horizontally`).toBe(false);
+    // Unparsed emphasis (e.g. `**値（キー）**で` without remark-cjk-friendly) shows up as literal `**` in prose.
+    const literalStars = await page.getByRole('main').evaluate((main) => {
+      const clone = main.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll('pre, code, .katex, [data-mermaid]').forEach((el) => el.remove());
+      return (clone.textContent ?? '').match(/.{0,20}\*\*.{0,20}/g) ?? [];
+    });
+    expect(literalStars, `${path} has literal ** in text`).toEqual([]);
     t.expectNone();
     page.removeAllListeners();
   }
