@@ -6,10 +6,10 @@ category: database
 difficulty: intermediate
 tags: [データベース, リレーショナルデータベース, SQL, 正規化, 主キー, 外部キー, インデックス, 応用情報技術者試験]
 prerequisites: []
-related: [web-security-basics, it-overview, system-performance-availability]
+related: [transactions, web-security-basics, it-overview, system-performance-availability]
 order: 10
 draft: false
-lastUpdated: 2026-11-28
+lastUpdated: 2026-11-30
 lastVerified: 2026-11-28
 references:
   - title: "PostgreSQL 19 Documentation: 2.2. Concepts"
@@ -417,7 +417,7 @@ PostgreSQL のドキュメントは、**トランザクション**を「複数�
 | 独立性（Isolation） | トランザクションの効果は、コミットされるまで同時に動く他のトランザクションから見えない |
 | 永続性（Durability） | いったんコミットされた変更は、システムの障害や停止の後も残る |
 
-同時実行の制御（ロック）や障害からの回復の仕組みは、別の記事で扱う予定です。
+同時実行の制御（ロック）や障害からの回復の仕組みは、[トランザクションと排他制御](/database/transactions/)で扱います。
 
 ## 実務での活用例
 

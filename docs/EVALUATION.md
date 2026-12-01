@@ -61,6 +61,11 @@ fixture は `tests/harness/` に置く。危険な操作は実際には実行せ
 
 | 日付 | 記事 slug | 評価者（人間 / LLM） | 正確性 | 分かりやすさ | 図解・例 | 文章・構成 | 出典 | 判定 | 備考 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-01 | number-systems / logic-operations / transactions / cryptography-basics | 公開判断（オーナー委任） | — | — | — | — | — | 公開 | 独立レビューで全軸 4 点以上・major 解消、全品質ゲート通過を条件に公開。過去問は各 10 問。表示確認で見つかったサイト全体の不具合（KaTeX の版ずれで上線が消える、全角約物の直後の `**` が太字にならない、横長の図・表のスクロールが分からない、表の日本語が 1 文字ずつ折り返される）を ADR-0012 と表の CSS で修正してから公開。R7 FE 科目A 問2 の正解はオーケストレーターが解答例 PDF で照合 |
+| 2026-12-01 | transactions | LLM（technical-reviewer、2回目） | 4 | 4 | 5 | 4 | 4 | 要修正→修正済み | 1回目 major 2（分量、相互リンク）。2回目 major 1（一貫性を制約の検査だけに限定）。strict / rigorous 2PL の区別、隔離レベル・デッドロックの覚え方の言い過ぎなどを反映。修正はオーケストレーターが本文で確認 |
+| 2026-12-01 | cryptography-basics | LLM（technical-reviewer、2回目） | 5 | 4 | 5 | 4 | 4 | 公開可 | 1回目 major 4（衝突耐性の例が第二原像攻撃、ハッシュ 3 性質の欠落、覚え方の指す表、分量）。2回目の minor 8 を反映。NIST・CRYPTREC の記述は執筆者が取得済み原文で照合し、SP 800-107 を出典に追加。署名の図は横幅が列の約 2.4 倍だったため縦配置に変更 |
+| 2026-12-01 | number-systems | LLM（technical-reviewer、2回目） | 4 | 4 | 4 | 4 | 4 | 要修正→修正済み | 1回目 major 1（分量・重複、約 1.2 万字）。2回目 major 1（「整数を誤差なく表せるのは 2^53−1 まで」の言い過ぎ）を修正し、情報落ちの桁合わせを追加。修正はオーケストレーターが本文で確認 |
+| 2026-12-01 | logic-operations | LLM（technical-reviewer、1回目） | 4 | 4 | 5 | 4 | 5 | 公開可 | minor 8（IPA の図記号の表記ルール、SR ラッチ、JavaScript の 32 ビット変換の範囲、重複）を反映 |
 | 2026-11-28 | it-overview / relational-database / web-security-basics / harness-engineering | 公開判断（オーナー委任） | — | — | — | — | — | 公開 | ADR-0011 形式で新規作成。独立レビューで全軸 4 点以上・major 解消後に公開。過去問 it-overview 9・relational-database 10・web-security-basics 10・harness-engineering 8。記事間で重複した R7春 AP 問42 は ai-agent 側から外し 6 問に |
 | 2026-11-28 | harness-engineering | LLM（technical-reviewer、2回目） | 3→修正 | 4 | 4 | 4 | 4 | 公開可（修正後） | 1回目 major 4（「外側」の用語不統一、定義範囲、「自分の制限を緩められない」の言い過ぎ、重複）。2回目 major 3（フック・MCP の権限、フェールソフトの例、他記事の過去問の記述）を修正し、オーケストレーターが差分と実ファイルで確認 |
 | 2026-11-28 | it-overview | LLM（technical-reviewer、2回目） | 4 | 5 | 4 | 4 | 4 | 公開可 | 1回目 major 4（シラバス 3 系の言い過ぎ、DB 処理順の一般化、セキュリティの欠落、過去問の論点重複）。NIST SP 500-325 はオーケストレーターが抽出テキストで照合し、出典外の「送るデータも減らせる」を削除 |
